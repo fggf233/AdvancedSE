@@ -1,0 +1,1 @@
+Select rect#start in Outline to jump to line 3 of example.svg.

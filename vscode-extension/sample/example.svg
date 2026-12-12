@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="210">
+  <g id="flow">
+    <rect id="start" x="20" y="66" width="140" height="60" fill="#5c91e6"/>
+    <text x="68" y="102">Start</text>
+    <line id="edge" x1="160" y1="96" x2="260" y2="96" stroke="#304061"/>
+    <g id="result">
+      <rect id="end" x="260" y="66" width="140" height="60" fill="#e7a343"/>
+      <text x="322" y="102">End</text>
+    </g>
+  </g>
+</svg>
