@@ -1,0 +1,25 @@
+# Remaining Phase 1 commands and help output with optional plugins disabled.
+help
+init
+canvas
+canvas 640 480
+create g scene
+create g node in scene
+create rect r 10 20 30 40 in node
+create text t 20 35 "sample text" in node
+create circle c 30 15 10
+create line l 1 2 3 4 black in scene
+create ellipse e 10 20 7 8 in scene
+addto node c
+scale node 1.5
+set r stroke-width 2
+show r
+front r
+tree node
+back r
+ungroup node
+tree
+undo
+tree scene
+redo
+tree

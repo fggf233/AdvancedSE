@@ -1,0 +1,15 @@
+# Run dir before init and again while a redo is pending.
+dir
+init
+stats
+create g scene
+create circle c1 10 20 5 red in scene
+create box n1 50 10 90 30 "开始" in scene
+create text hint 15 70 "Next" in scene
+stats
+undo
+dir
+stats
+redo
+stats
+tree
