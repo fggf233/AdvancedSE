@@ -30,7 +30,7 @@ function fixture(t: TestContext) {
     assert.match(result.stdout, /^canvas 800x600 created$/m);
     return result.stdout + result.stderr;
   }
-  return { install, run };
+  return { install, run, root };
 }
 
 function plugin(body: string) {
@@ -54,6 +54,20 @@ test('relative modules and package names accept options, skip disabled entries a
   ], 'hello\nsecond\nextra');
   assert.doesNotMatch(output, /^error:/m);
   assert.match(output, /^custom greeting\r?\nsecond\r?\nextra$/m);
+});
+
+test('an exports map and a nested module type file do not hide the package contributions', t => {
+  const { root, run } = fixture(t);
+  const folder = join(root, 'node_modules', '@demo', 'nested');
+  mkdirSync(join(folder, 'dist'), { recursive: true });
+  writeFileSync(join(folder, 'package.json'), JSON.stringify({
+    name: '@demo/nested', exports: './dist/main.js', contributes: { commands: ['extra'] },
+  }));
+  writeFileSync(join(folder, 'dist', 'package.json'), '{"type":"module"}');
+  writeFileSync(join(folder, 'dist', 'main.js'), plugin(command('extra')));
+  const output = run([{ module: '@demo/nested' }], 'extra');
+  assert.doesNotMatch(output, /^error:/m);
+  assert.match(output, /^extra$/m);
 });
 
 test('missing module and missing default export each report an error and allow later plugins', t => {

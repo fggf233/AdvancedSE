@@ -82,7 +82,10 @@ export class PluginLoader {
       // A local package can put its compiled entry outside its own folder.
       file = from.resolve(`${module}/package.json`);
     } catch {
-      // Packages using "exports" may hide package.json from subpath imports.
+      // An exports map can hide the manifest. A nested package.json may
+      // only select the module format of dist/esm, so look for the package root.
+      const candidate = from.resolve.paths(module)?.map(root => join(root, module, 'package.json')).find(existsSync);
+      if (candidate) return this.readManifest(candidate);
       let folder = dirname(entry);
       while (!existsSync(join(folder, 'package.json'))) {
         if (folder === dirname(folder)) throw new Error('missing package.json');
@@ -90,6 +93,10 @@ export class PluginLoader {
       }
       file = join(folder, 'package.json');
     }
+    return this.readManifest(file);
+  }
+
+  private readManifest(file: string): { name: string; contributes?: unknown } {
     const manifest = JSON.parse(readFileSync(file, 'utf8'));
     if (typeof manifest?.name !== 'string' || !manifest.name.trim()) throw new Error('missing plugin name');
     return manifest;
