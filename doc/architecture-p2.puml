@@ -1,0 +1,47 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #42536B
+skinparam packageStyle rectangle
+skinparam packageBorderColor #8497AD
+skinparam packageBackgroundColor #FFFFFF
+skinparam componentBorderColor #54778C
+skinparam componentBackgroundColor #EEF5FB
+title SVG CLI  /  Phase 2
+package "Host" {
+  [main] as main
+  [Composition] as assembly
+  [PluginLoader] as loader
+  [REPL + Dispatcher] as cli
+  [FileDocumentStore\nSvgCodec] as storage
+}
+package "Plugins" {
+  [19 commands\n6 shape providers] as base #FFF4DA
+  [stats / dir / box\nbox label / modified star] as extras #FFF4DA
+}
+package "Core" {
+  [PluginRegistry] as registry #E5F6ED
+  [Contracts\nShapeProvider / Command\nTreeDecorator / AttributeHandler] as api #E5F6ED
+  [EditorSession\nHistory / TreeView] as app #E5F6ED
+  [Shape / Group\nSvgDocument] as domain #E5F6ED
+}
+main --> assembly
+main --> cli
+main --> storage
+assembly --> loader
+assembly ..> base : code
+assembly ..> extras : code
+loader --> registry : activate
+loader ..> api : load by manifest
+base --> api
+extras --> api
+registry --> api
+cli --> app
+storage --> registry : restore
+storage --> domain
+app --> api : dispatch
+app --> domain
+api ..> domain : public types
+@enduml

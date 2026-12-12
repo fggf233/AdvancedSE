@@ -1,62 +1,56 @@
-# SVG Editor — Lab1 Phase 1
+# SVG 编辑器 · Lab1 Phase 2
 
-TypeScript 面向对象命令行 SVG 编辑器。支持六种图形、组合容器、文件读写以及命令级撤销重做。
+**项目仓库与提交分支**　[https://github.com/fggf233/AdvancedSE/tree/lab2](https://github.com/fggf233/AdvancedSE/tree/lab2)
 
-## 运行
+[实验报告](doc/README.md) · [验收版本 p2](https://github.com/fggf233/AdvancedSE/tree/p2) · [作业要求](phase_cli_2-研-1.md) · [Phase 1 报告](https://github.com/fggf233/AdvancedSE/blob/lab1/doc/README.md)
 
-安装 Node.js 22 或更新版本，然后在项目根目录执行：
+| 项目 | 功能 | 说明 |
+|---|---|---|
+| VS Code 扩展 | 给 SVG 文件添加 `[]`，在原生大纲显示层级并跳转源码 | [启动与实测截图](doc/vscode.md) |
+| SVG CLI | 19 条原命令、6 种基础图形，以及 stats、dir、box 和两种树标签 | [装配、测试和设计决策](doc/README.md) |
+| DSH 插件 | 调用 inspect_svg 检查元素、id 及复合图形部件 | [使用示例与安装](dsh-plugin/README.md) |
 
-```sh
-npm ci
-npm run cli
-```
+## 快速运行
 
-在当前 Windows 工作区的 PowerShell 或 CMD 中，推荐执行：
+安装 Node.js 22 或更新版本，在仓库根目录执行以下命令。
 
 ```powershell
+npm.cmd ci
 .\scripts\run.cmd cli
 ```
 
-此入口自动使用已准备好的 `.tools/` 本地 Node 环境，不受 PowerShell `.ps1` 执行策略限制，也不修改系统策略或全局 PATH。该环境不提交到仓库；克隆到其他电脑时请先安装 Node.js 并执行 `npm ci`。
+Windows 下也可以用 `.\scripts\run.cmd cli --config plugins.config.json` 验证配置装配，或用 `.\scripts\run.cmd cli --base` 只加载基础功能。脚本优先使用已存在的本地 Node 环境，克隆仓库需要自行安装 Node。其他系统使用 `npm ci` 和 `npm run cli`。
+
+进入 CLI 后粘贴以下命令。执行两次 tree 可以观察保存前后的星号，undo 后标题恢复。
 
 ```text
-svg> init 800 600
-svg> create g node
-svg> create rect r 120 100 160 60 #4a90d9 in node
-svg> create text t 155 135 "开始" in node
-svg> move node 0 100
-svg> undo
-svg> tree
-svg> save demo.svg
+init 800 600
+create box n1 120 100 160 60 "开始"
+create box n2 520 100 160 60 "处理数据"
+create line arrow1 280 130 520 130 black
+group flowchart n1 n2 arrow1
+stats
+set n2 fill #f5a623
+tree
+save flowchart-box.svg
+set n2 label "处理数据 v2"
+undo
+tree
 ```
 
-输入 `help` 查看所有命令。Ctrl+C 或输入 EOF 退出。交互终端显示 `svg>`；管道输入不显示提示符，以便脚本回放。
+按 Ctrl+C 退出后，在 PowerShell 中执行 `Start-Process .\flowchart-box.svg` 查看保存结果。也可直接打开已有的 [130 元素复杂样例](examples/complex.svg)。
 
-## 验证与示例
+## 运行测试
 
 ```sh
 npm test
-npm run demo
+node scripts/verify-transcripts.mjs
+node scripts/verify-assembly.mjs
+node scripts/metrics.mjs final p2 --check
+npm ci --prefix vscode-extension
+npm test --prefix vscode-extension
+npm ci --prefix dsh-plugin
+npm test --prefix dsh-plugin
 ```
 
-Windows 也可使用无需手动设置 PATH 的入口：
-
-```powershell
-.\scripts\run.cmd test
-.\scripts\run.cmd demo
-```
-
-更复杂的单图样例（订单处理平台，130 个元素）：
-
-```powershell
-.\scripts\run.cmd demo examples/complex.commands
-Start-Process .\examples\complex.svg
-```
-
-该图包含三大分区、嵌套服务卡片、数据库/缓存、箭头和运行概览。源命令见 [complex.commands](examples/complex.commands)。所有图形由本编辑器命令生成。
-
-`npm run demo` 以 UTF-8 回放 [示例命令](examples/flowchart.commands)，生成 [flowchart.svg](examples/flowchart.svg)。可直接用浏览器打开。
-
-![示例流程图](examples/flowchart.svg)
-
-完整作业报告、架构方案、协作过程、需求对照与已知边界见 [doc/README.md](doc/README.md)。原始要求见 [phase_cli_1.md](phase_cli_1.md)。开发在 `lab1` 分支，最终验收点使用 `final` 标签。
+Windows 可用 `.\scripts\run.cmd test` 运行 CLI 测试。差异及度量检查需要完整 Git 历史和标签。详见[会话记录](doc/transcript/README.md)及[代码度量](docs/metrics/README.md)。
