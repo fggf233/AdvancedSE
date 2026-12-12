@@ -1,0 +1,28 @@
+{
+  "name": "dsh-svg-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inspect the structure and IDs of an SVG string for the CLI editor.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "files": ["dist", "cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/inspect.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "typescript": "7.0.2"
+  }
+}
