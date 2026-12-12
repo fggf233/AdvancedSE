@@ -1,0 +1,27 @@
+svg-editor 0.1 — type 'help' for commands
+[DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  notes.txt
+canvas 800x600 created
+(total 0, containers 0)
+g#scene created
+circle#c1 created in g#scene
+box#n1 created (g#n1 + rect#n1-rect + text#n1-label) in g#scene
+text#hint created in g#scene
+circle: 1  rect: 1  text: 2  (total 4, containers 2)
+undone: text#hint created in g#scene
+[DIR]  docs
+[DIR]  plugins
+[FILE]  .hidden
+[FILE]  notes.txt
+circle: 1  rect: 1  text: 1  (total 3, containers 2)
+redone: text#hint created in g#scene
+circle: 1  rect: 1  text: 2  (total 4, containers 2)
+svg (800x600) *
+└── g#scene *
+    ├── circle#c1 cx=10 cy=20 r=5 fill=red *
+    ├── g#n1 (box) *
+    │   ├── rect#n1-rect x=50 y=10 width=90 height=30 fill=#4a90d9 *
+    │   └── text#n1-label x=70 y=30 "开始" *
+    └── text#hint x=15 y=70 "Next" *
