@@ -12,6 +12,7 @@ export class Composition {
     } else if (args.length === 0) {
       await loader.load('./plugins/command-stats', async () => (await import('../../plugins/command-stats/index.js')).default);
       await loader.load('./plugins/command-dir', async () => (await import('../../plugins/command-dir/index.js')).default);
+      await loader.load('./plugins/shape-box', async () => (await import('../../plugins/shape-box/index.js')).default);
     } else if (args[0] !== '--base') {
       console.log('error: expected --base or --config <file>');
     }
