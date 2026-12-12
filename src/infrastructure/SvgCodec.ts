@@ -59,7 +59,7 @@ export class SvgCodec {
       }
       this.elements(element).forEach(reserve);
     };
-    this.elements(root).forEach(reserve);
+    reserve(root);
     const convert = (element: Element): Shape => {
       if (element.namespaceURI && element.namespaceURI !== this.namespace) throw new Error('unsupported element namespace');
       const type = element.localName || element.tagName;

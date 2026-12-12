@@ -29,6 +29,12 @@ test('automatic ids reserve all explicit ids, including later nodes', () => {
   assert.ok(result.warnings.includes('warning: assigned id rect2 to unnamed <rect>'));
 });
 
+test('the root and descendants share the XML id namespace', () => {
+  assert.throws(() => codec.decode('<svg id="shared"><g id="shared"/></svg>'), /id already exists: shared/);
+  const { document } = codec.decode('<svg id="g1"><g/></svg>');
+  assert.equal(document.children[0].id, 'g2');
+});
+
 test('malformed/unsupported SVG and duplicate ids are rejected', () => {
   const invalid = [
     '<svg><g></svg>', '<svg><rect id="a"/><circle id="a"/></svg>', '<html/>',

@@ -21,12 +21,16 @@ export class PluginRegistry implements Extensions {
     manifest: { name: string; contributes?: unknown }): Promise<void> {
     // Keep the live registry untouched until activation and validation both finish.
     const staged = new Map<string, () => void>();
+    let duplicate: RegistrationError | undefined;
     const methods = { commands: ['execute'], shapes: ['create', 'restore'], decorators: ['suffix'], attributes: ['handles', 'apply'] };
     const register = <T extends { readonly name: string }>(category: Category, map: Map<string, T>, value: T) => {
       const name = value.name;
       if (typeof name !== 'string' || !name.trim()) throw new Error('missing registration name');
       const key = category + '/' + name;
-      if (map.has(name) || staged.has(key)) throw new RegistrationError('duplicate registration: ' + key);
+      if (map.has(name) || staged.has(key)) {
+        duplicate ??= new RegistrationError('duplicate registration: ' + key);
+        throw duplicate;
+      }
       if (methods[category].some(method => typeof Reflect.get(value, method) !== 'function')) {
         throw new Error('invalid extension: ' + key);
       }
@@ -39,6 +43,8 @@ export class PluginRegistry implements Extensions {
       attribute: item => register('attributes', this.entries.attributes, item),
     };
     await plugin.activate(ctx, options);
+    // Catching a duplicate inside activate cannot turn a partial package into a valid one.
+    if (duplicate) throw duplicate;
     const declared = this.declarations(manifest.contributes);
     const actual = [...staged.keys()].sort();
     if (!declared || declared.length !== actual.length || declared.some((key, i) => key !== actual[i])) {

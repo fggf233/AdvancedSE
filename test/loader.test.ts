@@ -101,6 +101,14 @@ test('duplicate command rejects only the later plugin, including its earlier reg
   assert.match(output, /^after$/m);
 });
 
+test('a plugin cannot catch its own duplicate and commit the rest of its registrations', t => {
+  const { install, run } = fixture(t);
+  install('partial', { commands: ['trial'] }, plugin(command('trial') + 'try {' + command('trial') + '} catch {}'));
+  const output = run([{ module: './partial' }], 'trial');
+  assert.match(output, /^error: duplicate registration: commands\/trial$/m);
+  assert.match(output, /^error: unknown command: trial$/m);
+});
+
 test('missing nested dependency and module evaluation failure are distinct from absent plugins', t => {
   const { install, run } = fixture(t);
   install('dependency', {}, 'import "./missing-child.js"; export default {};');
