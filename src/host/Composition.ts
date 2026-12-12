@@ -13,6 +13,8 @@ export class Composition {
       await loader.load('./plugins/command-stats', async () => (await import('../../plugins/command-stats/index.js')).default);
       await loader.load('./plugins/command-dir', async () => (await import('../../plugins/command-dir/index.js')).default);
       await loader.load('./plugins/shape-box', async () => (await import('../../plugins/shape-box/index.js')).default);
+      await loader.load('./plugins/tree-box-label', async () => (await import('../../plugins/tree-box-label/index.js')).default);
+      await loader.load('./plugins/tree-star', async () => (await import('../../plugins/tree-star/index.js')).default);
     } else if (args[0] !== '--base') {
       console.log('error: expected --base or --config <file>');
     }
