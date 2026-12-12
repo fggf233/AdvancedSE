@@ -1,7 +1,7 @@
 name: TypeScript and behavior checks
 on:
   push:
-    branches: [main, lab1]
+    branches: [main, lab1, lab2]
   pull_request:
 jobs:
   test:
@@ -11,10 +11,19 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: node scripts/verify-transcripts.mjs
+      - run: node scripts/verify-assembly.mjs
+      - run: node scripts/metrics.mjs final HEAD --check
+      - run: npm ci --prefix vscode-extension
+      - run: npm test --prefix vscode-extension
+      - run: npm ci --prefix dsh-plugin
+      - run: npm test --prefix dsh-plugin
       - run: npm run demo
