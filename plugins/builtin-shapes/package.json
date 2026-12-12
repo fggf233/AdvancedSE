@@ -1,0 +1,15 @@
+{
+  "name": "@svgframe/builtin-shapes",
+  "type": "module",
+  "main": "../../dist/plugins/builtin-shapes/index.js",
+  "contributes": {
+    "shapes": [
+      "rect",
+      "circle",
+      "ellipse",
+      "line",
+      "text",
+      "g"
+    ]
+  }
+}

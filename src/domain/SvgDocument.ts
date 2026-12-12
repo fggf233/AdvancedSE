@@ -68,6 +68,7 @@ export class SvgDocument {
   }
   ungroup(id: string): void {
     const group = this.container(id);
+    group.assertCanUngroup();
     const parent = group.parent!;
     if (parent === this.root) throw new Error(`cannot ungroup top-level container: ${id}`);
     const index = parent.remove(group);

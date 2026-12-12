@@ -14,6 +14,17 @@ if errorlevel 1 (
     popd
     exit /b 1
 )
+if /i "%task%"=="cli" (
+    call npm.cmd run build --silent
+    if errorlevel 1 (
+        popd
+        exit /b 1
+    )
+    popd
+    node "%~dp0..\dist\src\main.js" %2 %3
+    if errorlevel 1 exit /b 1
+    exit /b 0
+)
 if /i "%task%"=="demo" (
     call npm.cmd run demo -- "%~2"
 ) else (

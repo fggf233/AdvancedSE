@@ -1,0 +1,17 @@
+import { PluginRegistry } from '../registry/PluginRegistry.js';
+import { PluginLoader } from './PluginLoader.js';
+
+export class Composition {
+  async assemble(args: readonly string[]): Promise<PluginRegistry> {
+    const registry = new PluginRegistry();
+    const loader = new PluginLoader(registry);
+    await loader.load('./plugins/builtin-shapes', async () => (await import('../../plugins/builtin-shapes/index.js')).default);
+    await loader.load('./plugins/builtin-commands', async () => (await import('../../plugins/builtin-commands/index.js')).default);
+    if (args[0] === '--config') {
+      await loader.loadConfig(args[1] ?? '');
+    } else if (args.length && args[0] !== '--base') {
+      console.log('error: expected --base or --config <file>');
+    }
+    return registry;
+  }
+}

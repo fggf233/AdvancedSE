@@ -1,12 +1,12 @@
 import { DOMParser, DOMImplementation, XMLSerializer, type Element } from '@xmldom/xmldom';
 import { SvgDocument } from '../domain/SvgDocument.js';
-import { ShapeFactory } from '../domain/ShapeFactory.js';
+import type { PluginRegistry } from '../registry/PluginRegistry.js';
 import type { Shape } from '../domain/Shape.js';
 import { Numbers } from '../domain/Numbers.js';
 
 export class SvgCodec {
   private readonly namespace = 'http://www.w3.org/2000/svg';
-  private readonly factory = new ShapeFactory();
+  constructor(private readonly factory: Pick<PluginRegistry, 'restore'>) {}
   encode(document: SvgDocument): string {
     const xml = new DOMImplementation().createDocument(this.namespace, 'svg', null);
     const root = xml.documentElement!;
@@ -17,6 +17,7 @@ export class SvgCodec {
       parent.appendChild(xml.createTextNode(`\n${'  '.repeat(depth)}`));
       const element = xml.createElementNS(this.namespace, shape.type);
       element.setAttribute('id', shape.id);
+      if (shape.kind) element.setAttribute('data-kind', shape.kind);
       for (const [name, value] of shape.attributes()) element.setAttribute(name, value);
       if (shape.textContent !== null) element.appendChild(xml.createTextNode(shape.textContent));
       shape.children.forEach(child => append(child, element, depth + 1));
@@ -74,11 +75,9 @@ export class SvgCodec {
         const attr = element.attributes.item(i)!;
         if (attr.name !== 'id' && attr.name !== 'xmlns') attributes.set(attr.name, attr.value);
       }
-      const shape = this.factory.fromAttributes(type, id, attributes, element.textContent ?? '');
-      const children = this.elements(element);
-      if (children.length && !shape.asContainer()) throw new Error(`unsupported child element in ${shape.label}`);
-      children.forEach(child => shape.asContainer()!.insert(convert(child)));
-      return shape;
+      const kind = attributes.get('data-kind');
+      attributes.delete('data-kind');
+      return this.factory.restore(type, id, attributes, element.textContent ?? '', this.elements(element).map(convert), kind);
     };
     this.elements(root).forEach(element => document.add(convert(element)));
     return { document, warnings };

@@ -1,3 +1,4 @@
+import { builtins } from './builtins.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
@@ -9,7 +10,7 @@ import { EditorSession } from '../src/application/EditorSession.js';
 import { CommandRunner } from '../src/cli/CommandRunner.js';
 import { TreeView } from '../src/application/TreeView.js';
 
-const codec = new SvgCodec();
+const codec = new SvgCodec(builtins);
 test('SVG round trip preserves hierarchy, all six types, Unicode and XML escapes', () => {
   const xml = '<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg"><g id="g" fill="red"><rect id="r" x="1.5" y="2" width="3" height="4"/><circle id="c" cx="2" cy="3" r="1"/><ellipse id="e" cx="1" cy="2" rx="3" ry="4"/><line id="l" x1="1" y1="2" x2="3" y2="4" stroke="black"/><text id="t" x="1" y="2">开始 &amp; &lt;end&gt; "quote"</text></g></svg>';
   const a = codec.decode(xml).document;
@@ -43,7 +44,7 @@ test('file store round trip, default path, failed read and write preserve active
   const dir = mkdtempSync(join(tmpdir(), 'svg-editor-'));
   try {
     const path = join(dir, 'my drawing.svg');
-    const session = new EditorSession(new FileDocumentStore());
+    const session = new EditorSession(new FileDocumentStore(codec), builtins);
     const run = new CommandRunner(session);
     run.run('init'); run.run('create circle c 1 2 3 red');
     assert.match(run.run(`save "${path}"`)[0], /^saved/);

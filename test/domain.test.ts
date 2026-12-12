@@ -1,9 +1,9 @@
+import { builtins } from './builtins.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 
-const factory = new ShapeFactory();
+const factory = builtins;
 
 test('six built-in types, geometry, style defaults and text content', () => {
   const cases: [string, string[]][] = [

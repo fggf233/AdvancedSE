@@ -6,6 +6,7 @@ export class Group extends Shape {
   constructor(id: string) { super(id, 'g'); }
   override get children(): readonly Shape[] { return [...this.members]; }
   override asContainer(): Group { return this; }
+  assertCanUngroup(): void { /* Ordinary groups have no required children. */ }
   insert(shape: Shape, index = this.members.length): void {
     if (shape.contains(this)) throw new Error(`cannot group a container into its own descendant: ${shape.id}`);
     shape.parent?.remove(shape);

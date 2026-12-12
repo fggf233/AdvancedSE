@@ -1,3 +1,4 @@
+import { builtins } from './builtins.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -7,7 +8,7 @@ import { Tokenizer } from '../src/cli/Tokenizer.js';
 import { MemoryStore } from './MemoryStore.js';
 
 const setup = () => {
-  const session = new EditorSession(new MemoryStore());
+  const session = new EditorSession(new MemoryStore(), builtins);
   const runner = new CommandRunner(session);
   return { session, run: (line: string) => runner.run(line).join('\n') };
 };

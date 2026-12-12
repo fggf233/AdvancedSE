@@ -8,7 +8,7 @@ export class CommandRunner {
   run(line: string): string[] {
     try {
       const tokens = this.tokenizer.tokenize(line);
-      return tokens.length ? this.dispatcher.parse(tokens).execute(this.session) : [];
+      return tokens.length ? this.dispatcher.dispatch(tokens, this.session) : [];
     } catch (error) {
       const message = error instanceof Error ? error.message : 'unexpected failure';
       return [`error: ${message.replace(/[\r\n]+/gu, ' ')}`];

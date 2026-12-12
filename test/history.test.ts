@@ -1,17 +1,18 @@
+import { builtins } from './builtins.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EditorSession } from '../src/application/EditorSession.js';
 import { Argument } from '../src/commands/Argument.js';
 import { Arguments } from '../src/commands/Arguments.js';
-import { CreateCommand } from '../src/commands/CreateCommand.js';
-import { MoveCommand } from '../src/commands/MoveCommand.js';
-import { ScaleCommand } from '../src/commands/ScaleCommand.js';
-import { GroupCommand } from '../src/commands/GroupCommand.js';
-import { DeleteCommand } from '../src/commands/DeleteCommand.js';
+import { CreateCommand } from '../plugins/builtin-commands/CreateCommand.js';
+import { MoveCommand } from '../plugins/builtin-commands/MoveCommand.js';
+import { ScaleCommand } from '../plugins/builtin-commands/ScaleCommand.js';
+import { GroupCommand } from '../plugins/builtin-commands/GroupCommand.js';
+import { DeleteCommand } from '../plugins/builtin-commands/DeleteCommand.js';
 import { MemoryStore } from './MemoryStore.js';
 
 const args = (...values: string[]) => new Arguments(values.map(v => new Argument(v)));
-const setup = () => { const s = new EditorSession(new MemoryStore()); s.init(800, 600); return s; };
+const setup = () => { const s = new EditorSession(new MemoryStore(), builtins); s.init(800, 600); return s; };
 
 test('one group is one undo unit, redo restores tree and fresh edit clears redo', () => {
   const s = setup();

@@ -1,3 +1,4 @@
+import type { Extensions } from '../contracts/index.js';
 import type { SvgDocument } from '../domain/SvgDocument.js';
 import type { EditOperation } from './EditOperation.js';
 
@@ -5,8 +6,8 @@ export class History {
   private done: EditOperation[] = [];
   private undone: EditOperation[] = [];
   private locked = true;
-  execute(operation: EditOperation, document: SvgDocument): { document: SvgDocument; message: string } {
-    const result = operation.perform(document);
+  execute(operation: EditOperation, document: SvgDocument, extensions: Extensions): { document: SvgDocument; message: string } {
+    const result = operation.perform(document, extensions);
     this.done.push(operation); this.undone = []; this.locked = false;
     return result;
   }
