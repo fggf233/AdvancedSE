@@ -1,0 +1,6 @@
+{
+  "name": "@svgframe/command-dir",
+  "type": "module",
+  "main": "../../dist/plugins/command-dir/index.js",
+  "contributes": { "commands": ["dir"] }
+}
