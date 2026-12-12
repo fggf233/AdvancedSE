@@ -8,6 +8,8 @@ export class SvgInspector {
     const root = this.parse(source);
     const counts = new Map<string, number>();
     const ids = new Map<string, number>();
+    const rootId = root.getAttribute('id');
+    if (rootId) ids.set(rootId, root.lineNumber!);
     const issues: string[] = [];
     const elements = root.getElementsByTagName('*');
     for (const element of elements) {

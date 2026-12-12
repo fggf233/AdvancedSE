@@ -38,6 +38,12 @@ test('reports source lines for duplicate IDs, unnamed shapes and unsupported tag
   assert.match(result.issues[2], /Line 5: <path> is outside/);
 });
 
+test('the root id is reserved but does not add a shape', () => {
+  const result = inspector.inspect('<svg id="root">\n<g id="root"/></svg>');
+  assert.equal(result.total, 1);
+  assert.deepEqual(result.issues, ['Line 2: duplicate id "root", first seen on line 1.']);
+});
+
 test('matching part IDs in other groups or on wrong tags do not complete a box', () => {
   const result = inspector.inspect(`<svg>
     <g id="n1" data-kind="box">
